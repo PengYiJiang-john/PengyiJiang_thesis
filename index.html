@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大语言模型系统中的合作博弈论 | 学术论文展示</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #f8fafc; color: #1e293b; }
+        .gradient-text {
+            background: linear-gradient(to right, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-link.active {
+            color: #2563eb;
+            font-weight: 600;
+            border-left: 4px solid #2563eb;
+            background-color: #eff6ff;
+        }
+        .nav-link {
+            transition: all 0.2s ease-in-out;
+            border-left: 4px solid transparent;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Hero Section -->
+    <header class="bg-white border-b border-slate-200 pt-20 pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-10" style="background-image: radial-gradient(#2563eb 1px, transparent 1px); background-size: 32px 32px;"></div>
+        <div class="max-w-5xl mx-auto relative z-10 text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-blue-100 text-blue-800 text-sm font-semibold tracking-wider mb-4">THESIS OVERVIEW</span>
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 mb-6 leading-tight">
+                大语言模型系统中的<span class="gradient-text">合作博弈论</span>：<br/>结构稳定性与联盟搜索
+            </h1>
+            <p class="text-xl text-slate-600 max-w-3xl mx-auto mb-8">
+                Cooperative Game Theory in Large Language Model Systems: Structural Stability and Coalition Search
+            </p>
+            <div class="flex justify-center gap-4">
+                <a href="#chapter-1" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg shadow-md transition duration-300">
+                    阅读摘要 <i class="fas fa-arrow-down ml-2"></i>
+                </a>
+                <a href="https://github.com" target="_blank" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-medium py-3 px-6 rounded-lg shadow-sm transition duration-300">
+                    <i class="fab fa-github mr-2"></i> 查看代码
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row gap-12">
+        
+        <!-- Sidebar Navigation (Sticky) -->
+        <aside class="md:w-1/4 hidden md:block">
+            <div class="sticky top-8 bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                <h3 class="text-lg font-bold text-slate-800 mb-4 uppercase tracking-wider text-sm">目录 (Table of Contents)</h3>
+                <nav class="flex flex-col space-y-1" id="toc">
+                    <a href="#chapter-1" class="nav-link block py-2 px-3 text-slate-600 hover:bg-slate-50 hover:text-blue-600 rounded-r-md">1. 引言</a>
+                    <a href="#chapter-2" class="nav-link block py-2 px-3 text-slate-600 hover:bg-slate-50 hover:text-blue-600 rounded-r-md">2. 理论错位与框架</a>
+                    <a href="#chapter-3" class="nav-link block py-2 px-3 text-slate-600 hover:bg-slate-50 hover:text-blue-600 rounded-r-md">3. 分裂与合并搜索算法</a>
+                    <a href="#chapter-4" class="nav-link block py-2 px-3 text-slate-600 hover:bg-slate-50 hover:text-blue-600 rounded-r-md">4. 核心机制：同行评估与沙普利值</a>
+                    <a href="#chapter-5" class="nav-link block py-2 px-3 text-slate-600 hover:bg-slate-50 hover:text-blue-600 rounded-r-md">5. 实验验证与仿真设置</a>
+                    <a href="#chapter-6" class="nav-link block py-2 px-3 text-slate-600 hover:bg-slate-50 hover:text-blue-600 rounded-r-md">6. 中心化与去中心化应用</a>
+                    <a href="#chapter-extra" class="nav-link block py-2 px-3 text-slate-600 hover:bg-slate-50 hover:text-blue-600 rounded-r-md">附加章节：其他相关工作</a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="md:w-3/4 space-y-16 pb-24">
+            
+            <!-- Chapter 1 -->
+            <section id="chapter-1" class="scroll-mt-8">
+                <h2 class="text-3xl font-bold text-slate-900 border-b-2 border-slate-200 pb-2 mb-6">第一章：引言 (Introduction)</h2>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">1.1 研究背景：大语言模型的动态联盟形成 (Dynamic Coalition Formation)</h3>
+                        <p class="text-slate-600 leading-relaxed">随着大语言模型 (LLM) 在多智能体系统中的广泛部署，研究焦点正从单个模型的性能提升转向群体智能的涌现。在这个过程中，多个 LLM 智能体如何根据复杂任务的需求进行动态组队、协同推理与知识互补——即“联盟形成 (Coalition Formation)”——成为了释放系统级群体潜能的核心科学问题。</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">1.2 核心痛点：经典合作博弈论的失效</h3>
+                        <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg">
+                            <p class="text-slate-700"><strong>核心论点：</strong>传统合作博弈论高度依赖“退出威胁 (Threat-to-Exit)”来进行收益分配和讨价还价。然而在 LLM 场景中，智能体的复制和协作成本极低，且往往缺乏对物理财富的绝对占有欲。这意味着它们无法通过“威胁离开”来获取更高的回报，导致依赖于此的经典博弈稳定性概念在多智能体协作中完全失效。</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">1.3 核心机制：基于“分裂与合并”的动力学演化 (Split-and-Merge Dynamics)</h3>
+                        <p class="text-slate-600 leading-relaxed">为了解决上述理论错位，本文跳出静态分配的框架，将 LLM 的协作过程建模为一个由<strong>对“平均边际效应 (Average Marginal Effect)”的局部评估</strong>驱动的<strong>联盟形成动力学 (Coalition Formation Dynamics)</strong> 过程。研究的绝对核心在于揭示系统的演化轨迹：智能体如何通过持续的“分裂 (Split)”与“合并 (Merge)”操作，自发地打破次优的协作结构，寻找更优的组合，并最终收敛至一个稳定的联盟结构 (Stable Coalition Structure)。</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">1.4 论文声明 (Thesis Statement)</h3>
+                        <div class="bg-blue-50 border border-blue-200 p-6 rounded-lg shadow-inner">
+                            <p class="text-blue-900 font-medium italic text-lg leading-relaxed">
+                                "本文提出，LLM 多智能体系统的合作本质上是一个受平均边际效应驱动的动态联盟形成过程。本文构建了一套严格的“分裂与合并（Split-and-Merge）”动力学框架，并证明了基于自然语言的同行评估（严格等价于语义沙普利值）能够作为引导系统演化的局部激励信号。通过将这一动态重组过程严密地建模为势博弈 (Potential Game)，本文从数学上保证了系统的单调性，确保整个协作群体必定在有限步内收敛至一个稳定的联盟结构 (Stable Coalition Structure)。"
+                            </p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold text-slate-800 mb-4">1.5 主要贡献</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm">
+                                <i class="fas fa-project-diagram text-blue-500 text-2xl mb-3"></i>
+                                <h4 class="font-bold text-slate-800 mb-2">核心动力学框架</h4>
+                                <p class="text-sm text-slate-600">提出了“分裂与合并 (Split-and-Merge)”联盟搜索算法，从数学上严密刻画了系统状态的演化轨迹与收敛性。</p>
+                            </div>
+                            <div class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm">
+                                <i class="fas fa-brain text-purple-500 text-2xl mb-3"></i>
+                                <h4 class="font-bold text-slate-800 mb-2">信用分配机制</h4>
+                                <p class="text-sm text-slate-600">证明了同行评估严格等价于夏普利值，为系统中的智能体提供了驱动其执行 Split/Merge 操作的量化激励信号。</p>
+                            </div>
+                            <div class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm">
+                                <i class="fas fa-users-cog text-green-500 text-2xl mb-3"></i>
+                                <h4 class="font-bold text-slate-800 mb-2">多场景拓展应用</h4>
+                                <p class="text-sm text-slate-600">将该核心动力学模型成功拓展应用于中心化的最优候选人搜索，以及去中心化的“智能体互联网 (IoA)”等前沿生态。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter 2 -->
+            <section id="chapter-2" class="scroll-mt-8">
+                <h2 class="text-3xl font-bold text-slate-900 border-b-2 border-slate-200 pb-2 mb-6">第二章：理论错位与框架</h2>
+                
+                <div class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                            <h3 class="text-lg font-bold text-slate-800 mb-3"><i class="fas fa-university mr-2 text-slate-400"></i> 2.1 经典博弈论概述</h3>
+                            <p class="text-sm text-slate-600">核心 (Core) 和稳定集 (Stable Sets) 的概念及其对“威胁”机制的严重依赖。</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                            <h3 class="text-lg font-bold text-slate-800 mb-3"><i class="fas fa-robot mr-2 text-blue-500"></i> 2.2 LLM 智能体画像</h3>
+                            <ul class="text-sm text-slate-600 list-disc pl-5 space-y-1">
+                                <li>极低的个体计算/协作成本 vs. 极高的系统级任务价值。</li>
+                                <li>缺乏“拂袖而去 (Walk-away)”的议价能力。</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">2.3 联盟形成动力学建模</h3>
+                        <p class="text-slate-600 leading-relaxed">合作的收益体现为任务执行质量的提升和信息结构的互补。由于缺乏物理转移媒介，我们将该问题严格建模为一个以“最大化系统整体效用”为目标的联盟形成博弈，重点关注结构的动态演化过程。</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">2.4 目标函数：联盟价值函数的凹性</h3>
+                        <p class="text-slate-600 leading-relaxed">随着协作规模的增加，由于认知同质化或通信冗余，边际改进逐渐递减（凹性特征）。这一物理特质是触发智能体主动执行“分裂 (Split)”操作的底层驱动力。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter 3 -->
+            <section id="chapter-3" class="scroll-mt-8">
+                <h2 class="text-3xl font-bold text-slate-900 border-b-2 border-slate-200 pb-2 mb-6">第三章：分裂与合并联盟搜索算法</h2>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">3.1 算法设计</h3>
+                        <p class="text-slate-600 mb-3"><strong>局部决策机制：</strong> 决定何时分裂 (Split) 一个现有联盟，以及何时合并 (Merge) 两个独立联盟的具体规则。</p>
+                        <a href="https://www.overleaf.com/read/mktyxcwtgjwh#8e224c" target="_blank" class="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-800 bg-blue-50 px-3 py-1.5 rounded transition">
+                            <i class="fas fa-external-link-alt mr-2"></i> 查看算法设计参考文献 (Overleaf)
+                        </a>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold text-slate-800 mb-4">3.2 理论分析</h3>
+                        <p class="text-slate-600 mb-4">定义势函数 (Potential Function) 以量化系统的整体状态。</p>
+                        
+                        <div class="bg-indigo-50 border-l-4 border-indigo-500 p-5 rounded-r-lg mb-4 shadow-sm">
+                            <h4 class="font-bold text-indigo-900 text-lg mb-2">定理 3.1 (Theorem 3.1)</h4>
+                            <p class="text-indigo-800">在设定的局部操作（分裂与合并）下，势函数具有单调递增性。这保证了算法在有限步数内必定收敛到一个稳定的联盟结构。</p>
+                        </div>
+
+                        <a href="https://www.overleaf.com/read/qmhfswhbnthw#6c1f9d" target="_blank" class="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-800 bg-blue-50 px-3 py-1.5 rounded transition">
+                            <i class="fas fa-external-link-alt mr-2"></i> 查看收敛性证明细节 (Overleaf)
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter 4 -->
+            <section id="chapter-4" class="scroll-mt-8">
+                <h2 class="text-3xl font-bold text-slate-900 border-b-2 border-slate-200 pb-2 mb-6">第四章：核心机制：同行评估与沙普利值</h2>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">4.1 贡献评估的挑战：复读机悖论 (Copier Paradox)</h3>
+                        <p class="text-slate-600">如何客观地量化和衡量每个智能体的具体贡献？直接采用静态的边际效应显然是不合理的。这里存在一个致命的<strong>“复读机悖论 (Copier Paradox)”</strong>：在团队知识交互的冗余阶段（或任务接近饱和时），一个具备极强逻辑推理能力的新智能体加入后所产生的边界效应，反而可能不如一个只会毫无建树地重复系统已有共识的“复读机”。这种由于加入顺序和知识饱和度引发的评估失真，使得单纯的边际测量在 LLM 群体协作中彻底失效。</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold text-slate-800 mb-3">4.2 什么是沙普利值 (Shapley Value)？</h3>
+                        <p class="text-slate-600 mb-3">沙普利值是合作博弈论中的一个核心概念，它通过严格计算智能体在所有可能的加入顺序下的边际贡献的平均期望，<strong>完美化解了上述的“复读机悖论”</strong>，从而公平地衡量联盟成员对总价值的真实<strong>贡献</strong>。在缺乏物理货币的去中心化协作中，它成为了衡量智能体价值的黄金标准。</p>
+                        <a href="https://pengyijiang-john.github.io/game_theory_indiceofpower_en/" target="_blank" class="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-800 bg-blue-50 px-4 py-2 rounded-lg transition">
+                            <i class="fas fa-gamepad mr-2"></i> 点击体验：沙普利值交互式演示程序
+                        </a>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold text-slate-800 mb-3">4.3 高维语义任务中的贡献度量（语义沙普利值）</h3>
+                        <p class="text-slate-600 leading-relaxed">在“智能体互联网 (Internet of Agents)”中，智能体的贡献通常是高维的自然语言对话或代码序列。利用大语言模型的反事实推理 (Counterfactual Reasoning) 能力，我们可以将复杂的多轮语义贡献精准降维，映射为实数域的经济信号——即<strong>语义沙普利值 (Semantic Shapley Value)</strong>，从而完美解决了非结构化协同交互中的<strong>贡献评估</strong>困境。</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">4.4 基于量规的同行评估 (Rubric-Based Peer Evaluation)</h3>
+                        <p class="text-slate-600">设计利用大语言模型自身能力进行交叉评估的具体机制，通过预定义的量规（Rubric）实现对同行贡献的客观打分。</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold text-slate-800 mb-4">4.5 理论等价性 (强结果)</h3>
+                        <div class="bg-amber-50 border-l-4 border-amber-500 p-5 rounded-r-lg mb-4 shadow-sm">
+                            <h4 class="font-bold text-amber-900 text-lg mb-2">定理 4.1 (Theorem 4.1)</h4>
+                            <p class="text-amber-800">在此特定设置下，基于量规的同行评估分数在形式上<strong>严格等价</strong>于该智能体在联盟中的沙普利值 (Shapley Value) 贡献度。</p>
+                        </div>
+                        <a href="https://www.overleaf.com/9942257242pbxvjyhxzmwf#e083a4" target="_blank" class="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-800 bg-blue-50 px-3 py-1.5 rounded transition">
+                            <i class="fas fa-external-link-alt mr-2"></i> 查看证明细节 (Overleaf)
+                        </a>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">4.6 核心意义</h3>
+                        <p class="text-slate-600">该证明摆脱了对“近似假设”的依赖，为在多智能体群体中利用同行评估来真实反映边际贡献提供了极其坚实的数学基础。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter 5 -->
+            <section id="chapter-5" class="scroll-mt-8">
+                <h2 class="text-3xl font-bold text-slate-900 border-b-2 border-slate-200 pb-2 mb-6">第五章：实验验证与仿真设置</h2>
+                
+                <div class="space-y-8">
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-slate-50 border-b border-slate-200 px-6 py-4">
+                            <h3 class="text-lg font-bold text-slate-800">5.1 实验环境双轨制</h3>
+                        </div>
+                        <div class="p-6 grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-slate-700 mb-1"><i class="fas fa-laptop-code text-slate-400 mr-2"></i>数值模拟环境 (Numerical Simulation)</h4>
+                                <p class="text-sm text-slate-600">通过抽象的势函数博弈模型，进行大规模的蒙特卡洛仿真，从严密的数学层面验证 Split-and-Merge 算法的单调收敛性与联盟结构演化特征。</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-700 mb-1"><i class="fas fa-tasks text-slate-400 mr-2"></i>基于 LLM 的任务环境 (Agent-Based Env)</h4>
+                                <p class="text-sm text-slate-600">引入真实的生成式大模型作为 Agent 节点，在代码生成、多维推理等实际协同任务中，验证所提“贡献度量机制”对系统整体任务质量的实质性提升。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter 6 -->
+            <section id="chapter-6" class="scroll-mt-8">
+                <h2 class="text-3xl font-bold text-slate-900 border-b-2 border-slate-200 pb-2 mb-6">第六章：前沿应用：中心化搜索与去中心化生态</h2>
+                
+                <div class="space-y-8">
+                    <!-- Centralized Application -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mr-3">中心化 (Centralized)</span>
+                            <h3 class="text-xl font-semibold text-slate-800">6.1 候选人池中的最优组队搜索</h3>
+                        </div>
+                        <p class="text-slate-600 mb-4 leading-relaxed">在传统的<strong>中心化</strong>多智能体系统（或平台主导的场景）中，存在一个全局协调者。基于沙普利值的边际贡献计算和“分裂与合并 (Split-and-Merge)”算法，中心节点能够在庞大的候选人池中自上而下地动态评估不同智能体组合的协作潜力。这种机制能自动搜索并锁定具备最高协同效应的最优团队结构，有效避免了传统枚举方法的指数级计算瓶颈。</p>
+                        <a href="https://www.overleaf.com/read/mktyxcwtgjwh#8e224c" target="_blank" class="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-800 bg-blue-50 px-3 py-1.5 rounded transition">
+                            <i class="fas fa-external-link-alt mr-2"></i> 查看候选人算法设计 (Overleaf)
+                        </a>
+                    </div>
+
+                    <!-- Decentralized Application -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-l-4 border-l-purple-500">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-purple-100 text-purple-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mr-3">去中心化 (Decentralized)</span>
+                            <h3 class="text-xl font-semibold text-slate-800">6.2 智能体互联网 (IoA) 中的双层动态架构</h3>
+                        </div>
+                        <p class="text-slate-600 mb-4 leading-relaxed">当 AI 跨越单一系统，走向<strong>去中心化</strong>的“智能体互联网 (Internet of Agents)”时，系统演化呈现出一种<strong>战略-战术双层动态架构</strong>。该架构的核心特征是：上下两层各自具备独立的结构偏好，且彼此之间通过经济信号相互交织、相互影响。</p>
+                        
+                        <ul class="space-y-4 mb-5 text-slate-600">
+                            <li class="flex items-start bg-purple-50/50 p-3 rounded-lg border border-purple-100">
+                                <i class="fas fa-layer-group text-purple-500 mt-1 mr-3 text-lg"></i>
+                                <div>
+                                    <strong class="text-slate-800">上层（战略层）：信号接收与联盟组建</strong><br>
+                                    智能体作为理性实体，向上接收来自下层的沙普利值作为激励信号。受最大化自身预期收益的偏好驱动，智能体在全局层面上进行自发的<strong>联盟组建 (Coalition Formation)</strong> 和动态迁移。
+                                </div>
+                            </li>
+                        </ul>
+
+                        <p class="text-slate-600 mb-4 leading-relaxed"><strong>偏好的相互作用：</strong>这两层的结构偏好构成了系统的双向驱动引擎。下层的知识冗余会导致边际收益锐减，这一变化通过“沙普利值”信号实时反馈给上层；上层的智能体据此打破伪势阱（拥挤效应），主动退出并流向更契合自身的下沉市场。系统最终收敛的状态，<strong>并非传统静态的完美纳什均衡，而是在震荡与市场出清中，智能体个体的知识结构偏好与全局市场（任务）价值偏好之间达成的深度动态均衡</strong>。</p>
+                        
+                        <a href="https://www.overleaf.com/read/zjkpgmtyhvyj#c8ad46" target="_blank" class="inline-flex items-center text-sm font-medium text-purple-600 hover:text-purple-800 bg-purple-50 px-3 py-1.5 rounded transition mb-6">
+                            <i class="fas fa-external-link-alt mr-2"></i> 查看双层战略理论架构 (Overleaf)
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Supplementary Chapter -->
+            <section id="chapter-extra" class="scroll-mt-8">
+                <h2 class="text-3xl font-bold text-slate-900 border-b-2 border-slate-200 pb-2 mb-6">附加章节：其他相关工作</h2>
+                
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-8">
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">Mean-Field Large Language Models for Emergent Consensus</h3>
+                        <p class="text-slate-500 text-sm"><i class="fas fa-user-edit mr-1"></i> Pengyi Jiang & Quanyan Zhu &nbsp;|&nbsp; <i class="fas fa-calendar-alt mr-1"></i> February 17, 2026</p>
+                    </div>
+                    
+                    <div class="text-slate-600 leading-relaxed text-sm bg-slate-50 p-6 rounded-lg border border-slate-100 mb-6">
+                        <p class="mb-4">本文提出了一种基于平均场理论 (Mean-Field Theory) 的全新框架，用于对大规模 LLM 智能体群体中的“语义共识形成”进行严格的数学建模。本研究的重点并非传统的工程性能优化，而是致力于揭示大模型群体在交互过程中涌现的<strong>宏观社会动力学现象与相变规律</strong>。</p>
+                        
+                        <p class="font-bold text-slate-700 mb-2">核心探讨的动力学现象包括：</p>
+                        <ul class="space-y-3 mb-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-bullhorn text-red-400 mt-1 mr-3"></i>
+                                <div>
+                                    <strong class="text-slate-800">群体极化与回音室效应 (Polarization & Echo Chambers)：</strong><br>
+                                    深入剖析了智能体群体在何种“认知刚性 (Epistemic Rigidity)”或特定的信息瓶颈下，会发生共识破裂。系统性地分析了局部交互是如何逐渐演变为认知隔离，并最终导致群体陷入极化的回音室现象。
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-random text-orange-400 mt-1 mr-3"></i>
+                                <div>
+                                    <strong class="text-slate-800">机制退化与相变边界 (Mechanism Degeneration)：</strong><br>
+                                    探讨了随着交互复杂度或信息带宽的改变，高维的“语义平均场”系统在何种临界条件下会发生降维退化：
+                                    <ul class="list-disc pl-5 mt-1 text-slate-500">
+                                        <li><strong>退化为“投票 (Voting)”：</strong> 当系统丢失丰富的语义推理与逻辑融合能力，仅保留离散的偏好表达时的边界条件。</li>
+                                        <li><strong>退化为“辩论 (Debate)”：</strong> 当智能体间的信念融合算子失效，系统陷入互不妥协的对抗性信息交换僵局时的相变特征。</li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                        
+                        <p>通过多维候选人评估和异质陪审团模拟（如 O.J. 辛普森案）等案例，本文从理论和实证双重层面，精准刻画了多智能体语义交互系统中的边界行为，为构建安全、可控的下一代去中心化 AGI 系统奠定了理论基石。</p>
+                    </div>
+
+                    <a href="https://www.overleaf.com/project/699d1979fc776d180dfce913" target="_blank" class="inline-flex items-center text-sm font-medium text-emerald-600 hover:text-emerald-800 bg-emerald-50 px-4 py-2 rounded-lg transition">
+                        <i class="fas fa-external-link-alt mr-2"></i> 查看 Mean-Field LLM 论文 (Overleaf)
+                    </a>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>&copy; 2026 Thesis Presentation. All rights reserved.</p>
+            <p class="text-sm mt-2">Cooperative Game Theory in Large Language Model Systems: Structural Stability and Coalition Search</p>
+        </div>
+    </footer>
+
+    <!-- Scroll Spy Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= (sectionTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').substring(1) === current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
